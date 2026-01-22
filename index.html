@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Resume Builder</title>
+</head>
+<body>
+    <header>
+        <h1>AI Resume Builder</h1>
+        <p>Create professional, ATS-friendly resumes with AI assistance</p>
+    </header>
+
+    <main>
+        <section id="form-section">
+            <h2>Build Your Resume</h2>
+            
+            <form id="resume-form">
+                <section id="step-personal">
+                    <h3>Personal Details</h3>
+                    <label for="full-name">Full Name</label>
+                    <input type="text" id="full-name" name="full-name" required>
+                    
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                    
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone">
+                    
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" placeholder="City, State">
+                    
+                    <label for="linkedin">LinkedIn</label>
+                    <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                    
+                    <label for="portfolio">Portfolio/Website</label>
+                    <input type="url" id="portfolio" name="portfolio">
+                </section>
+
+                <section id="step-summary">
+                    <h3>Professional Summary</h3>
+                    <label for="summary">Summary</label>
+                    <textarea id="summary" name="summary" rows="5" placeholder="Brief professional summary highlighting your key achievements and expertise"></textarea>
+                    <button type="button" id="ai-summary-btn">Generate AI Summary</button>
+                </section>
+
+                <section id="step-skills">
+                    <h3>Skills</h3>
+                    <label for="skills-input">Add Skills (comma-separated)</label>
+                    <input type="text" id="skills-input" name="skills" placeholder="JavaScript, Python, Project Management">
+                    <button type="button" id="ai-skills-btn">Suggest Skills</button>
+                    <ul id="skills-list"></ul>
+                </section>
+
+                <section id="step-projects">
+                    <h3>Projects</h3>
+                    <div id="projects-container"></div>
+                    <button type="button" id="add-project-btn">Add Project</button>
+                    
+                    <template id="project-template">
+                        <article class="project-entry">
+                            <label>Project Name</label>
+                            <input type="text" name="project-name" required>
+                            
+                            <label>Description</label>
+                            <textarea name="project-description" rows="3" placeholder="Describe the project and your role"></textarea>
+                            
+                            <label>Technologies Used</label>
+                            <input type="text" name="project-technologies" placeholder="React, Node.js, MongoDB">
+                            
+                            <label>Project Link</label>
+                            <input type="url" name="project-link" placeholder="https://github.com/username/project">
+                            
+                            <button type="button" class="ai-improve-btn">AI Enhance Description</button>
+                            <button type="button" class="remove-entry-btn">Remove</button>
+                        </article>
+                    </template>
+                </section>
+
+                <section id="step-experience">
+                    <h3>Work Experience</h3>
+                    <div id="experience-container"></div>
+                    <button type="button" id="add-experience-btn">Add Experience</button>
+                    
+                    <template id="experience-template">
+                        <article class="experience-entry">
+                            <label>Job Title</label>
+                            <input type="text" name="job-title" required>
+                            
+                            <label>Company</label>
+                            <input type="text" name="company" required>
+                            
+                            <label>Location</label>
+                            <input type="text" name="job-location">
+                            
+                            <label>Start Date</label>
+                            <input type="month" name="start-date" required>
+                            
+                            <label>End Date</label>
+                            <input type="month" name="end-date">
+                            
+                            <label>
+                                <input type="checkbox" name="current-job">
+                                Currently working here
+                            </label>
+                            
+                            <label>Responsibilities & Achievements</label>
+                            <textarea name="job-description" rows="5" placeholder="• Led team of 5 developers
+- Increased efficiency by 30%"></textarea>
+                            
+                            <button type="button" class="ai-improve-btn">AI Enhance Description</button>
+                            <button type="button" class="remove-entry-btn">Remove</button>
+                        </article>
+                    </template>
+                </section>
+
+                <section id="step-education">
+                    <h3>Education</h3>
+                    <div id="education-container"></div>
+                    <button type="button" id="add-education-btn">Add Education</button>
+                    
+                    <template id="education-template">
+                        <article class="education-entry">
+                            <label>Degree</label>
+                            <input type="text" name="degree" placeholder="Bachelor of Science in Computer Science" required>
+                            
+                            <label>Institution</label>
+                            <input type="text" name="institution" required>
+                            
+                            <label>Location</label>
+                            <input type="text" name="edu-location">
+                            
+                            <label>Graduation Date</label>
+                            <input type="month" name="graduation-date">
+                            
+                            <label>GPA (optional)</label>
+                            <input type="text" name="gpa" placeholder="3.8/4.0">
+                            
+                            <label>Honors & Activities</label>
+                            <textarea name="honors" rows="2" placeholder="Dean's List, Computer Science Club President"></textarea>
+                            
+                            <button type="button" class="remove-entry-btn">Remove</button>
+                        </article>
+                    </template>
+                </section>
+
+                <section id="step-certifications">
+                    <h3>Certifications (Optional)</h3>
+                    <div id="certifications-container"></div>
+                    <button type="button" id="add-certification-btn">Add Certification</button>
+                    
+                    <template id="certification-template">
+                        <article class="certification-entry">
+                            <label>Certification Name</label>
+                            <input type="text" name="cert-name">
+                            
+                            <label>Issuing Organization</label>
+                            <input type="text" name="cert-org">
+                            
+                            <label>Date Obtained</label>
+                            <input type="month" name="cert-date">
+                            
+                            <button type="button" class="remove-entry-btn">Remove</button>
+                        </article>
+                    </template>
+                </section>
+            </form>
+        </section>
+
+        <aside id="preview-section">
+            <h2>Resume Preview</h2>
+            
+            <section id="template-selector">
+                <h3>Choose Template</h3>
+                <label>
+                    <input type="radio" name="template" value="classic" checked>
+                    Classic
+                </label>
+                <label>
+                    <input type="radio" name="template" value="modern">
+                    Modern
+                </label>
+                <label>
+                    <input type="radio" name="template" value="minimal">
+                    Minimal
+                </label>
+                <label>
+                    <input type="radio" name="template" value="professional">
+                    Professional
+                </label>
+            </section>
+
+            <article id="resume-preview">
+                <header id="preview-header">
+                    <h1 id="preview-name">Your Name</h1>
+                    <p id="preview-contact"></p>
+                </header>
+
+                <section id="preview-summary">
+                    <h2>Professional Summary</h2>
+                    <p id="preview-summary-text"></p>
+                </section>
+
+                <section id="preview-skills">
+                    <h2>Skills</h2>
+                    <ul id="preview-skills-list"></ul>
+                </section>
+
+                <section id="preview-projects">
+                    <h2>Projects</h2>
+                    <div id="preview-projects-list"></div>
+                </section>
+
+                <section id="preview-experience">
+                    <h2>Work Experience</h2>
+                    <div id="preview-experience-list"></div>
+                </section>
+
+                <section id="preview-education">
+                    <h2>Education</h2>
+                    <div id="preview-education-list"></div>
+                </section>
+
+                <section id="preview-certifications">
+                    <h2>Certifications</h2>
+                    <div id="preview-certifications-list"></div>
+                </section>
+            </article>
+
+            <section id="export-controls">
+                <h3>Export Options</h3>
+                <button type="button" id="download-pdf-btn">Download PDF</button>
+                <button type="button" id="download-docx-btn">Download DOCX</button>
+                <button type="button" id="copy-text-btn">Copy as Text</button>
+                <button type="button" id="save-draft-btn">Save Draft</button>
+            </section>
+        </aside>
+    </main>
+
+    <footer>
+        <p>AI Resume Builder - Create ATS-friendly resumes with artificial intelligence</p>
+        <p>Your data is stored locally and never sent to external servers</p>
+    </footer>
+</body>
+</html>
